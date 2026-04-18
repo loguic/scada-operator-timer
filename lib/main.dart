@@ -14,6 +14,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'data/services/notificacion_service.dart';
 import 'presentation/providers/scada_provider.dart';
 import 'presentation/screens/pantalla_scada.dart';
+import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 
 /// Punto de entrada principal de la aplicación.
 Future<void> main() async {
@@ -38,6 +39,10 @@ Future<void> main() async {
 
   // Inicializar servicio de notificaciones
   await NotificacionService.instancia.inicializar();
+
+  // Inicializa el motor de alarmas de Android para ejecutar tareas programadas
+  // incluso cuando la app está en segundo plano o la pantalla está bloqueada.
+  await AndroidAlarmManager.initialize();
 
   // Solicitar permisos necesarios
   await _solicitarPermisos();

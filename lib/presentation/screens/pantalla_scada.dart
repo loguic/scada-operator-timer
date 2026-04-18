@@ -106,10 +106,11 @@ class _PantallaScadaState extends ConsumerState<PantallaScada>
         ),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           // Logo / título
           Text(
-            'SCADA OPERATOR TIMER',
+            'SCADA TIMER',
             style: GoogleFonts.shareTech(
               fontSize: 20,
               color: HmiColors.blanco,
@@ -117,8 +118,7 @@ class _PantallaScadaState extends ConsumerState<PantallaScada>
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(width: 16),
-          const Spacer(),
+          const SizedBox(width: 12),
           // Indicador de estado
           AnimatedBuilder(
             animation: _pulsoAnim,
@@ -351,7 +351,8 @@ class _PantallaScadaState extends ConsumerState<PantallaScada>
   Widget _buildControles(EstadoServicio estado) {
     return Row(
       children: [
-        Expanded(
+        Flexible(
+          flex: 4,
           child: _BotonHmi(
             texto: estado.activo ? '⏹  DETENER' : '▶  INICIAR',
             color: estado.activo ? HmiColors.rojo : HmiColors.verde,
@@ -365,9 +366,10 @@ class _PantallaScadaState extends ConsumerState<PantallaScada>
           ),
         ),
         const SizedBox(width: 12),
-        Expanded(
+        Flexible(
+          flex: 5,
           child: _BotonHmi(
-            texto: '🗑  LIMPIAR LOG',
+            texto: 'LIMPIAR LOG',
             color: HmiColors.grisTexto,
             onTap: () async {
               await ref.read(scadaProvider.notifier).limpiarHistorial();
@@ -483,21 +485,34 @@ class _BotonHmi extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         decoration: BoxDecoration(
           color: color.withOpacity(0.1),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: color, width: 1.5),
         ),
         child: Center(
-          child: Text(
-            texto,
-            style: GoogleFonts.shareTech(
-              fontSize: 14,
-              color: color,
-              letterSpacing: 2,
-              fontWeight: FontWeight.bold,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (texto == 'LIMPIAR LOG') ...[
+                Icon(
+                  Icons.delete_sweep_outlined,
+                  color: color,
+                  size: 20,
+                ),
+                const SizedBox(width: 10),
+              ],
+              Text(
+                texto,
+                style: GoogleFonts.shareTech(
+                  fontSize: 14,
+                  color: color,
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
         ),
       ),

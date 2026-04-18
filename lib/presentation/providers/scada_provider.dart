@@ -12,8 +12,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/entities/alerta_registro.dart';
 import '../../data/repositories/alerta_repository_impl.dart';
 import '../../data/services/notificacion_service.dart';
+import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 
 // --------------- Providers ---------------
+
+@pragma('vm:entry-point')
+void callbackAlarmaPrueba() {
+  NotificacionService.instancia.dispararAlertaCuarto('PRUEBA');
+}
 
 /// Provider del repositorio de alertas.
 final alertaRepositoryProvider = Provider<AlertaRepositoryImpl>((ref) {
@@ -52,6 +58,15 @@ class ScadaNotifier extends StateNotifier<EstadoServicio> {
     if (state.activo) return;
 
     await NotificacionService.instancia.mostrarNotificacionPersistente();
+
+    //Prueba de alarma de 15 seg
+    await AndroidAlarmManager.oneShot(
+      const Duration(seconds: 15),
+      1001,
+      callbackAlarmaPrueba,
+      exact: true,
+      wakeup: true,
+    );
 
     _timer = Timer.periodic(const Duration(seconds: 1), _tick);
     state = state.copyWith(activo: true);
