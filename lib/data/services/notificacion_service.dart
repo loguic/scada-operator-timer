@@ -107,7 +107,7 @@ class NotificacionService {
       ledOffMs: 100,
       color: const Color(0xFFFFAA00),
       icon: '@mipmap/ic_launcher',
-      ticker: '⚠️ SCADA: Registra en 30 segundos',
+      ticker: '⚠️ SCADA: Registra en 10 segundos',
     );
 
     final details = NotificationDetails(android: androidDetails);
@@ -115,7 +115,7 @@ class NotificacionService {
     await _plugin.show(
       _idAlertaCuarto,
       '⚠️ REGISTRA AHORA',
-      '📋 Cuarto de hora $horaProxima — Tienes 30 segundos',
+      '📋 Cuarto de hora $horaProxima — Tienes 10 segundos',
       details,
     );
   }

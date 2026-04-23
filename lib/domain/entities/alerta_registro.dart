@@ -75,11 +75,11 @@ class EstadoServicio {
         historial: [],
       );
 
-  /// Retorna true si estamos en zona de alerta (≤30 segundos).
-  bool get enZonaAlerta => segundosRestantes <= 30 && activo;
+  /// Retorna true si estamos en zona de alerta (≤10 segundos).
+  bool get enZonaAlerta => segundosRestantes <= 10 && activo;
 
   /// Retorna true si es momento exacto de alerta.
-  bool get esAlertar => segundosRestantes == 30 && activo;
+  bool get esAlertar => segundosRestantes == 10 && activo;
 
   EstadoServicio copyWith({
     bool? activo,

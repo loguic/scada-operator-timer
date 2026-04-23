@@ -105,50 +105,79 @@ class _PantallaScadaState extends ConsumerState<PantallaScada>
           bottom: BorderSide(color: HmiColors.borde, width: 1),
         ),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Stack(
+        alignment: Alignment.center,
         children: [
-          // Logo / título
-          Text(
-            'SCADA TIMER',
-            style: GoogleFonts.shareTech(
-              fontSize: 20,
-              color: HmiColors.blanco,
-              letterSpacing: 2,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(width: 12),
-          // Indicador de estado
-          AnimatedBuilder(
-            animation: _pulsoAnim,
-            builder: (_, __) => Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: estado.activo
-                    ? HmiColors.verde.withOpacity(_pulsoAnim.value)
-                    : HmiColors.grisTexto,
-                boxShadow: estado.activo
-                    ? [
-                        BoxShadow(
-                          color: HmiColors.verde.withOpacity(0.5),
-                          blurRadius: 8,
-                          spreadRadius: 2,
-                        )
-                      ]
-                    : [],
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'SCADA TIMER',
+                style: GoogleFonts.shareTech(
+                  fontSize: 20,
+                  color: HmiColors.blanco,
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
+              const SizedBox(width: 12),
+              AnimatedBuilder(
+                animation: _pulsoAnim,
+                builder: (_, __) => Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: estado.activo
+                        ? HmiColors.verde.withOpacity(_pulsoAnim.value)
+                        : HmiColors.grisTexto,
+                    boxShadow: estado.activo
+                        ? [
+                            BoxShadow(
+                              color: HmiColors.verde.withOpacity(0.5),
+                              blurRadius: 8,
+                              spreadRadius: 2,
+                            ),
+                          ]
+                        : [],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                estado.activo ? 'ACTIVO' : 'INACTIVO',
+                style: GoogleFonts.shareTech(
+                  fontSize: 11,
+                  color: estado.activo ? HmiColors.verde : HmiColors.grisTexto,
+                  letterSpacing: 2,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          Text(
-            estado.activo ? 'ACTIVO' : 'INACTIVO',
-            style: GoogleFonts.shareTech(
-              fontSize: 11,
-              color: estado.activo ? HmiColors.verde : HmiColors.grisTexto,
-              letterSpacing: 2,
+          Positioned(
+            right: 0,
+            child: IconButton(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (_) => AlertDialog(
+                    title: const Text('Ajustes'),
+                    content: const Text('Pantalla de ajustes en construcción'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: const Text('Cerrar'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              icon: const Icon(
+                Icons.settings_outlined,
+                color: HmiColors.grisTexto,
+                size: 20,
+              ),
+              tooltip: 'Ajustes',
             ),
           ),
         ],

@@ -92,14 +92,14 @@ class ScadaNotifier extends StateNotifier<EstadoServicio> {
       progresoActual: progreso,
     );
 
-    // Disparar alerta exactamente a 30 segundos del cuarto
-    if (segundosRestantes == 30 && !_alertaDisparadaEsteCuarto) {
+    // Disparar alerta exactamente a 10 segundos del cuarto
+    if (segundosRestantes == 10 && !_alertaDisparadaEsteCuarto) {
       _alertaDisparadaEsteCuarto = true;
       await _dispararAlerta(ahora);
     }
 
     // Reset del flag cuando pasamos el cuarto
-    if (segundosRestantes > 30) {
+    if (segundosRestantes > 10) {
       _alertaDisparadaEsteCuarto = false;
     }
   }
